@@ -1,0 +1,31 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.11",
+        "@tailwindcss/vite": "^4.2.1",
+        "axios": "^1.11.0",
+        "clsx": "^2.1.1",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "preline": "^4.1.2",
+        "tailwind-merge": "^3.5.0",
+        "tailwindcss": "^4.2.1",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.1",
+        "filepond": "^4.32.12",
+        "filepond-plugin-image-preview": "^4.6.12",
+        "flowbite": "^4.0.1",
+        "list.js": "^2.3.1",
+        "litepicker": "^2.0.12",
+        "sweetalert2": "^11.26.21",
+        "tom-select": "^2.5.2"
+    }
+}
