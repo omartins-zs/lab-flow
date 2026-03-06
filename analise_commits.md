@@ -191,3 +191,19 @@ Este documento centraliza a análise e sugestão de **commits padronizados** par
 ```text
 ��� :pencil: docs: Atualizando registro de analise de commits
 ```
+
+---
+
+### Commit 13 — Tela de Cadastro e Listagem de Pacientes
+**Arquivos analisados:** 
+- `app/Http/Controllers/PacienteController.php`
+- `resources/views/pacientes/index.blade.php`
+- `resources/views/partials/sidebar.blade.php`
+- `routes/web.php`
+
+**Análise:** Construção do controlador gerenciador de tráfego HTTP para listar e processar cadastros de Pacientes. Implementação full-stack no frontend usando `List.js` para ordenar cabeçalhos e buscar clientes em tempo real no Javascript. Desenvolvido também o modal `Preline` interativo para inclusão com notificação responsiva (`SweetAlert2`) capturando o Flash Session do server-side.
+
+**Commit sugerido:**
+```text
+✨ :sparkles: feat: Modulo completo de Pacientes com List.js e Modal Preline
+```

@@ -56,6 +56,6 @@
   - [x] Cards Superiores de Métricas
   - [x] Gráfico com Chart.js
   - [x] Tabela de Fila de Espera com Status
-- [ ] Interface de Pacientes (CRUD com List.js e Modal)
+- [x] Interface de Pacientes (CRUD com List.js e Modal)
 - [ ] Formulário de Requisição (com Tom-Select para autocomplete)
 - [ ] View de Visualização/Laudos (com FilePond)

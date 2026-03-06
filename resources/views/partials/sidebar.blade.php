@@ -57,7 +57,7 @@
             </li>
 
             <li>
-                <a class="flex items-center gap-x-3 py-2.5 px-3 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-neutral-400 dark:hover:bg-gray-800 dark:hover:text-neutral-300" href="#">
+                <a class="flex items-center gap-x-3 py-2.5 px-3 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-neutral-400 dark:hover:bg-gray-800 dark:hover:text-neutral-300" href="{{ route('pacientes.index') }}">
                     <x-heroicon-o-user-group class="shrink-0 size-5" />
                     Pacientes
                 </a>
