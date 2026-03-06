@@ -1,0 +1,80 @@
+services:
+  app:
+    build:
+      context: ./
+      dockerfile: docker/php/Dockerfile
+    image: labflow-app
+    container_name: labflow_app
+    restart: unless-stopped
+    tty: true
+    environment:
+      SERVICE_NAME: app
+      SERVICE_TAGS: dev
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    networks:
+      - labflow-network
+    depends_on:
+      - db
+      - redis
+
+  webserver:
+    image: nginx:alpine
+    container_name: labflow_webserver
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - labflow-network
+
+  db:
+    image: mysql:8.0
+    container_name: labflow_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-labflow}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_USER: ${DB_USERNAME:-labflow}
+    ports:
+      - "3306:3306"
+    volumes:
+      - labflow-mysql-data:/var/lib/mysql
+    networks:
+      - labflow-network
+
+  redis:
+    image: redis:alpine
+    container_name: labflow_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - labflow-redis-data:/data
+    networks:
+      - labflow-network
+
+  mailpit:
+    image: 'axllent/mailpit:latest'
+    container_name: labflow_mailpit
+    restart: unless-stopped
+    ports:
+      - '${FORWARD_MAILPIT_PORT:-1025}:1025'
+      - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
+    networks:
+      - labflow-network
+
+networks:
+  labflow-network:
+    driver: bridge
+
+volumes:
+  labflow-mysql-data:
+    driver: local
+  labflow-redis-data:
+    driver: local
