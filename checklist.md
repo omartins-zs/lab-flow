@@ -57,5 +57,5 @@
   - [x] Gráfico com Chart.js
   - [x] Tabela de Fila de Espera com Status
 - [x] Interface de Pacientes (CRUD com List.js e Modal)
-- [ ] Formulário de Requisição (com Tom-Select para autocomplete)
-- [ ] View de Visualização/Laudos (com FilePond)
+- [x] Formulário de Requisição (com Tom-Select para autocomplete)
+- [x] View de Visualização/Laudos (com FilePond)

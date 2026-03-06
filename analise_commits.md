@@ -207,3 +207,19 @@ Este documento centraliza a análise e sugestão de **commits padronizados** par
 ```text
 ✨ :sparkles: feat: Modulo completo de Pacientes com List.js e Modal Preline
 ```
+
+---
+
+### Commit 14 — Processamento de Laudos e Uploads
+**Arquivos analisados:** 
+- `routes/web.php`
+- `app/Http/Controllers/RequisicaoExameController.php`
+- `resources/views/requisicoes/create.blade.php`
+- `resources/views/requisicoes/show.blade.php`
+
+**Análise:** Integração do Upload Manager com FilePond drag-n-drop salvando diretamente via Spatie Media Library. Interpolação de campos associativos de Pacientes e Exames no DB com o Plugin Tom-Select no Tailwind CSS.
+
+**Commit sugerido:**
+```text
+✨ :sparkles: feat: Modulo de Upload Spatie e Tom-select
+```
