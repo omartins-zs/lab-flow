@@ -25,6 +25,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Guess factory names for Domain Models dynamically (Mapping to Database\Factories)
+        \Illuminate\Database\Eloquent\Factories\Factory::guessFactoryNamesUsing(function (string $modelName) {
+            $class = class_basename($modelName);
+            return 'Database\\Factories\\' . $class . 'Factory';
+        });
+
         // Registrar Events do Exame
         Event::listen(
             StatusExameAlterado::class,
