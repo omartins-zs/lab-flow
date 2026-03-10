@@ -41,4 +41,12 @@ class PacienteController extends Controller
         // Dispara um sweetalert via flash session (será interceptado globalmente depois)
         return redirect()->route('pacientes.index')->with('success', 'Paciente cadastrado com sucesso!');
     }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Paciente $paciente): View
+    {
+        return view('pacientes.show', compact('paciente'));
+    }
 }

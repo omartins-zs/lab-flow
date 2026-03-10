@@ -33,7 +33,7 @@ class AuthController extends Controller
         // vamos alterar a chave para 'password' explicitamente pois 'getAuthPasswordName' retorna 'senha'.
         $authAttempt = Auth::attempt([
             'email' => $credentials['email'],
-            'password' => $credentials['senha']
+            'password' => $credentials['senha'],
         ], $request->boolean('remember'));
 
         if ($authAttempt) {

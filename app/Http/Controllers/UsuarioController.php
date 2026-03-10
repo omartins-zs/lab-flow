@@ -6,11 +6,11 @@ namespace App\Http\Controllers;
 
 use App\Domain\Usuarios\Enums\PerfilUsuarioEnum;
 use App\Models\Usuario;
-use Illuminate\Http\Request;
-use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Validation\Rule;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class UsuarioController extends Controller
 {
@@ -20,6 +20,7 @@ class UsuarioController extends Controller
     public function index(): View
     {
         $usuarios = Usuario::orderBy('nome')->get();
+
         return view('usuarios.index', compact('usuarios'));
     }
 
@@ -34,7 +35,7 @@ class UsuarioController extends Controller
             'senha' => ['required', 'string', 'min:8'],
             'perfil' => ['required', Rule::enum(PerfilUsuarioEnum::class)],
         ]);
-        
+
         // Hashing the password manual mapping although the model casts it to hashed automatically in L11+
         // But doing it explicitly ensures clarity
         $validated['senha'] = Hash::make($validated['senha']);

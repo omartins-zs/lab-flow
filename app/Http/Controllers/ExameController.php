@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Domain\Exames\Models\Exame;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
 
 class ExameController extends Controller
 {
@@ -17,6 +17,7 @@ class ExameController extends Controller
     public function index(): View
     {
         $exames = Exame::orderBy('nome')->get();
+
         return view('exames.index', compact('exames'));
     }
 

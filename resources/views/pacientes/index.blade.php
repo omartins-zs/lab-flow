@@ -68,7 +68,9 @@
                             {{ $paciente->telefone ?? '--' }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
-                            <button type="button" class="inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-primary-600 hover:text-primary-800 focus:outline-none focus:text-primary-800 disabled:opacity-50 disabled:pointer-events-none dark:text-primary-500 dark:hover:text-primary-400 dark:focus:text-primary-400">Ver</button>
+                            <a href="{{ route('pacientes.show', $paciente->id) }}" class="inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-primary-600 hover:text-primary-800 focus:outline-none focus:text-primary-800 disabled:opacity-50 disabled:pointer-events-none dark:text-primary-500 dark:hover:text-primary-400 dark:focus:text-primary-400">
+                                <x-heroicon-o-eye class="size-4" /> Ver
+                            </a>
                         </td>
                     </tr>
                 @empty

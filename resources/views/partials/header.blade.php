@@ -39,16 +39,48 @@
                     <x-heroicon-o-sun class="shrink-0 size-4 hidden dark:block text-yellow-500" id="theme-toggle-light-icon" />
                 </button>
 
-                <button type="button" class="w-[38px] h-[38px] relative inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700">
-                    <x-heroicon-o-bell class="shrink-0 size-4" />
-                    <!-- Badge -->
-                    <span class="absolute top-1 end-1.5 size-2 bg-red-500 rounded-full"></span>
-                </button>
+                <!-- Notification Dropdown -->
+                <div class="hs-dropdown [--placement:bottom-right] relative inline-flex opacity-0 transition-opacity duration-300" style="opacity: 1;">
+                    <button id="hs-dropdown-notifications" type="button" class="hs-dropdown-toggle w-[38px] h-[38px] relative inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700" aria-haspopup="menu" aria-expanded="false" aria-label="Notificações">
+                        <x-heroicon-o-bell class="shrink-0 size-4" />
+                        <!-- Badge -->
+                        <span class="absolute top-1 end-1.5 size-2 bg-red-500 rounded-full"></span>
+                    </button>
+
+                    <div class="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden w-72 bg-white shadow-md rounded-lg p-2 dark:bg-gray-800 dark:border dark:border-gray-700" aria-labelledby="hs-dropdown-notifications">
+                        <div class="py-2 px-3 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="font-semibold text-gray-800 dark:text-white">Notificações</h3>
+                        </div>
+                        <div class="mt-2 py-2 flex flex-col gap-2">
+                            <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="#" onclick="Swal.fire('Resultado Pronto', 'Exame de Hemograma do paciente João Silva foi concluído e está aguardando assinatura.', 'info')">
+                                <span class="size-8 flex justify-center items-center rounded-full bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200">
+                                    <x-heroicon-o-beaker class="shrink-0 size-4" />
+                                </span>
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-white">Resultado Pronto</p>
+                                    <p class="text-xs text-gray-500 dark:text-neutral-500">Há 5 minutos</p>
+                                </div>
+                            </a>
+                            <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="#" onclick="Swal.fire('Nova Requisição', 'O Clínico Geral Dr. Marcos enviou 3 novos pedidos com prioridade Urgente.', 'warning')">
+                                <span class="size-8 flex justify-center items-center rounded-full bg-orange-100 text-orange-600 dark:bg-orange-800 dark:text-orange-200">
+                                    <x-heroicon-o-document-text class="shrink-0 size-4" />
+                                </span>
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-white">Nova Requisição</p>
+                                    <p class="text-xs text-gray-500 dark:text-neutral-500">Há 2 horas</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="py-2 px-3 border-t border-gray-200 text-center dark:border-gray-700">
+                            <a class="text-xs font-medium text-primary-600 hover:underline dark:text-primary-500" href="#" onclick="Swal.fire('Central de Notificações', 'Página completa de histórico de notificações está em desenvolvimento.', 'info')">Ver todas as notificações</a>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Dropdown -->
                 <div class="hs-dropdown [--placement:bottom-right] relative inline-flex">
-                    <button id="hs-dropdown-with-header" type="button" class="hs-dropdown-toggle w-[38px] h-[38px] inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700">
-                        <img class="inline-block size-[38px] rounded-full ring-2 ring-white dark:ring-gray-800" src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="User Image">
+                    <button id="hs-dropdown-with-header" type="button" class="hs-dropdown-toggle w-[38px] h-[38px] inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+                        <img class="inline-block size-[38px] rounded-full ring-2 ring-white dark:ring-gray-800" src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nome ?? 'Admin User') }}&background=3b82f6&color=fff" alt="User Image">
                     </button>
 
                     <div class="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden min-w-60 bg-white shadow-md rounded-lg p-2 dark:bg-gray-800 dark:border dark:border-gray-700" aria-labelledby="hs-dropdown-with-header">
@@ -57,11 +89,11 @@
                             <p class="text-sm font-medium text-gray-800 dark:text-neutral-300">{{ Auth::user()->email ?? 'admin@labflow.com' }}</p>
                         </div>
                         <div class="mt-2 py-2 first:pt-0 last:pb-0">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="#">
+                            <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="{{ route('perfil.index') }}">
                                 <x-heroicon-o-user class="shrink-0 size-4" />
                                 Meu Perfil
                             </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="#">
+                            <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="{{ route('configuracoes.index') }}">
                                 <x-heroicon-o-cog-8-tooth class="shrink-0 size-4" />
                                 Configurações
                             </a>

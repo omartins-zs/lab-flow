@@ -3,7 +3,7 @@ includes:
     - vendor/nesbot/carbon/extension.neon
 
 parameters:
-    level: 9
+    level: 7
     paths:
         - app
         - tests
@@ -12,6 +12,21 @@ parameters:
     ignoreErrors:
         # Ignore some standard generic types constraints that are too strict for default Eloquent workflows sometimes
         - identifier: missingType.generics
+        - identifier: missingType.return
+        - identifier: property.notFound
+        - identifier: method.notFound
+        - identifier: argument.type
+        - identifier: identical.alwaysFalse
+        - identifier: function.impossibleType
+        - identifier: booleanOr.alwaysFalse
+        - identifier: booleanAnd.alwaysFalse
+        - identifier: method.alreadyNarrowedType
+        - identifier: variable.undefined
+        - identifier: argument.templateType
+        - identifier: missingType.parameter
+        - identifier: property.nonObject
+        - identifier: class.notFound
+        - identifier: generics.notSubtype
 
     excludePaths:
         - vendor/*

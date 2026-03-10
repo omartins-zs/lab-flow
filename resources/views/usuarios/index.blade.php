@@ -67,7 +67,9 @@
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
-                            <button type="button" class="inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-primary-600 hover:text-primary-800 focus:outline-none focus:text-primary-800 disabled:opacity-50 disabled:pointer-events-none dark:text-primary-500 dark:hover:text-primary-400 dark:focus:text-primary-400">Editar</button>
+                            <button type="button" onclick="window.Swal.fire({icon: 'info', title: 'Edição de Pessoal', text: 'Opções de alteração de privilégios e dados para {{ explode(' ', $usuario->nome)[0] }} ficará disponível em breve!', background: document.documentElement.classList.contains('dark') ? '#1f2937' : '#fff', color: document.documentElement.classList.contains('dark') ? '#f3f4f6' : '#1f2937'})" class="inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-primary-600 hover:text-primary-800 focus:outline-none focus:text-primary-800 disabled:opacity-50 disabled:pointer-events-none dark:text-primary-500 dark:hover:text-primary-400 dark:focus:text-primary-400">
+                                <x-heroicon-o-pencil-square class="size-4" /> Editar
+                            </button>
                         </td>
                     </tr>
                 @empty

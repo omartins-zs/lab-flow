@@ -21,7 +21,7 @@ class ExameFactory extends Factory
             'Ressonância Magnética com Contraste', 'Ultrassom Abdominal', 'Raio-X de Tórax OIT',
             'Eletrocardiograma', 'Ecocardiograma', 'Teste de Esforço', 'Tomografia de Crânio',
             'Antígeno Prostático Específico (PSA)', 'Teste Rápido Covid-19', 'Toxoplasmose IgG / IgM',
-            'Sorologia Dengue / Chikungunya', 'Cultura de Fezes (Coprocultura)'
+            'Sorologia Dengue / Chikungunya', 'Cultura de Fezes (Coprocultura)',
         ];
 
         return [

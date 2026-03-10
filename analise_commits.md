@@ -30,7 +30,8 @@ Referência oficial:
 ## Histórico Recente de Commits Corrigidos (Sem duplicidade)
 
 ```text
-4c9aa5d (HEAD -> master) :sparkles: feat: Implementando sistema de Auth, CRUDs de Exames e Gestao de Equipes
+3ab3696 (HEAD -> master) :sparkles: feat: Adicionando Meu Perfil, Configuracoes e Notificacoes interativas
+4c9aa5d :sparkles: feat: Implementando sistema de Auth, CRUDs de Exames e Gestao de Equipes
 0a91ea2 :sparkles: feat: Finalizando comportamentos javascript do Layout App
 9ed8f70 :bug: fix: Removendo uso de x-heroicon-o-flask quebrado no dashboard logo apos recompilar assets
 74617f3 :bug: fix: Resolvendo resolucao global das factories do Bounded Context
