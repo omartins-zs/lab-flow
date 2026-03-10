@@ -48,14 +48,14 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Outros usuários gerados randomicamente
-        Usuario::factory(10)->create();
+        Usuario::factory(25)->create();
 
-        // Pacientes, Exames, Requests
-        Paciente::factory(50)->create();
-        Exame::factory(20)->create();
+        // Pacientes, Exames, Requests em grande volume para teste
+        Paciente::factory(150)->create();
+        Exame::factory(27)->create(); // Existem 27 nomes hardcoded na Factory
 
         // Exam Requests (com Históricos)
-        RequisicaoExame::factory(100)->create()->each(function (RequisicaoExame $request) {
+        RequisicaoExame::factory(300)->create()->each(function (RequisicaoExame $request) {
             $request->historicosStatus()->create([
                 'status_novo' => $request->status,
                 'alterado_por' => Usuario::inRandomOrder()->first()->id,

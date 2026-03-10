@@ -47,16 +47,16 @@
                             {{ $exame->nome }}
                         </td>
                         <td class="descricao px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-neutral-500">
-                            {{ Str::limit($exame->descricao ?? '-', 40) }}
+                            {{ $exame->tipo->value ?? '-' }}
                         </td>
                         <td class="prioridade px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-neutral-200">
                             <span class="inline-flex items-center gap-x-1.5 py-1 px-2 rounded-md text-xs font-medium 
-                                {{ $exame->prioridade >= 50 ? 'bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500' : 'bg-blue-100 text-blue-800 dark:bg-blue-800/30 dark:text-blue-500' }}">
-                                Peso: +{{ $exame->prioridade }}
+                                {{ $exame->prioridade_base >= 25 ? 'bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500' : 'bg-blue-100 text-blue-800 dark:bg-blue-800/30 dark:text-blue-500' }}">
+                                Peso: +{{ $exame->prioridade_base }}
                             </span>
                         </td>
                         <td class="sla px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-neutral-200">
-                            {{ $exame->sla_horas }}h úteis
+                            {{ $exame->horas_maximas_processamento }}h úteis
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                             <span class="inline-flex items-center gap-x-1 py-1 px-2 rounded-full border border-teal-500 text-teal-500 text-xs">
@@ -111,22 +111,27 @@
                         <div class="grid sm:grid-cols-2 gap-4">
                             <!-- Prioridade -->
                             <div>
-                                <label for="prioridade" class="block text-sm font-medium mb-2 dark:text-white">Peso de Prioridade</label>
-                                <input type="number" id="prioridade" name="prioridade" min="1" max="100" class="py-2.5 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-800 dark:border-neutral-700 dark:text-neutral-400" placeholder="1 a 100" required>
+                                <label for="prioridade_base" class="block text-sm font-medium mb-2 dark:text-white">Peso de Prioridade</label>
+                                <input type="number" id="prioridade_base" name="prioridade_base" min="1" max="100" class="py-2.5 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-800 dark:border-neutral-700 dark:text-neutral-400" placeholder="1 a 100" required>
                                 <p class="text-xs text-gray-500 mt-1">Quanto maior, mais crítica será a triagem.</p>
                             </div>
 
                             <!-- SLA -->
                             <div>
-                                <label for="sla_horas" class="block text-sm font-medium mb-2 dark:text-white">SLA/Prazo (Horas Úteis)</label>
-                                <input type="number" id="sla_horas" name="sla_horas" min="1" class="py-2.5 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-800 dark:border-neutral-700 dark:text-neutral-400" placeholder="Ex: 24" required>
+                                <label for="horas_maximas_processamento" class="block text-sm font-medium mb-2 dark:text-white">SLA/Prazo (Horas Úteis)</label>
+                                <input type="number" id="horas_maximas_processamento" name="horas_maximas_processamento" min="1" class="py-2.5 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-800 dark:border-neutral-700 dark:text-neutral-400" placeholder="Ex: 24" required>
                             </div>
                         </div>
 
-                        <!-- Descrição -->
+                        <!-- Tipo Enum -->
                         <div>
-                            <label for="descricao" class="block text-sm font-medium mb-2 dark:text-white">Descrição Complementar (Opcional)</label>
-                            <textarea id="descricao" name="descricao" rows="2" class="py-2.5 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-800 dark:border-neutral-700 dark:text-neutral-400"></textarea>
+                            <label for="tipo" class="block text-sm font-medium mb-2 dark:text-white">Categoria / Tipo Físico</label>
+                            <select id="tipo" name="tipo" class="py-2.5 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-800 dark:border-neutral-700 dark:text-neutral-400" required>
+                                <option value="" selected disabled>Selecione um tipo...</option>
+                                @foreach(\App\Domain\Exames\Enums\TipoExameEnum::cases() as $tipoEnum)
+                                    <option value="{{ $tipoEnum->value }}">{{ $tipoEnum->value }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
                 </div>

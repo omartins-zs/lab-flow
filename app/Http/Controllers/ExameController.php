@@ -27,9 +27,9 @@ class ExameController extends Controller
     {
         $validated = $request->validate([
             'nome' => ['required', 'string', 'max:255'],
-            'descricao' => ['nullable', 'string'],
-            'prioridade' => ['required', 'integer', 'min:1', 'max:100'],
-            'sla_horas' => ['required', 'integer', 'min:1'],
+            'tipo' => ['required', 'string', \Illuminate\Validation\Rule::enum(\App\Domain\Exames\Enums\TipoExameEnum::class)],
+            'prioridade_base' => ['required', 'integer', 'min:1', 'max:100'],
+            'horas_maximas_processamento' => ['required', 'integer', 'min:1'],
         ]);
 
         Exame::create($validated);

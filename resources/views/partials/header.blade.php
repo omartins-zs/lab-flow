@@ -47,7 +47,7 @@
 
                 <!-- Dropdown -->
                 <div class="hs-dropdown [--placement:bottom-right] relative inline-flex">
-                    <button id="hs-dropdown-with-header" type="button" class="w-[38px] h-[38px] inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700">
+                    <button id="hs-dropdown-with-header" type="button" class="hs-dropdown-toggle w-[38px] h-[38px] inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700">
                         <img class="inline-block size-[38px] rounded-full ring-2 ring-white dark:ring-gray-800" src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="User Image">
                     </button>
 
@@ -117,4 +117,6 @@
                 document.documentElement.classList.add('dark');
                 localStorage.setItem('color-theme', 'dark');
             }
+        }
+    });
 </script>
