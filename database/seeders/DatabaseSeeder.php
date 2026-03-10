@@ -19,10 +19,35 @@ class DatabaseSeeder extends Seeder
         Usuario::factory()->create([
             'nome' => 'Admin LabFlow',
             'email' => 'admin@labflow.com',
+            'senha' => 'password', // Definido pelo factory nativamente
             'perfil' => PerfilUsuarioEnum::ADMIN,
         ]);
 
-        // Outros usuários
+        // Médico
+        Usuario::factory()->create([
+            'nome' => 'Dr. Paulo Assis',
+            'email' => 'medico@labflow.com',
+            'senha' => 'password',
+            'perfil' => PerfilUsuarioEnum::MEDICO,
+        ]);
+
+        // Recepcionista
+        Usuario::factory()->create([
+            'nome' => 'Ana Clara Recepção',
+            'email' => 'recepcao@labflow.com',
+            'senha' => 'password',
+            'perfil' => PerfilUsuarioEnum::RECEPCIONISTA,
+        ]);
+
+        // Técnico
+        Usuario::factory()->create([
+            'nome' => 'Carlos Técnico',
+            'email' => 'tecnico@labflow.com',
+            'senha' => 'password',
+            'perfil' => PerfilUsuarioEnum::TECNICO,
+        ]);
+
+        // Outros usuários gerados randomicamente
         Usuario::factory(10)->create();
 
         // Pacientes, Exames, Requests

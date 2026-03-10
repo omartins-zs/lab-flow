@@ -53,8 +53,8 @@
 
                     <div class="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden min-w-60 bg-white shadow-md rounded-lg p-2 dark:bg-gray-800 dark:border dark:border-gray-700" aria-labelledby="hs-dropdown-with-header">
                         <div class="py-3 px-5 -m-2 bg-gray-100 rounded-t-lg dark:bg-gray-700">
-                            <p class="text-sm text-gray-500 dark:text-neutral-400">Assinado como</p>
-                            <p class="text-sm font-medium text-gray-800 dark:text-neutral-300">admin@labflow.com</p>
+                            <p class="text-sm text-gray-500 dark:text-neutral-400">Logado como: {{ Auth::user()->perfil->value ?? 'Sistema' }}</p>
+                            <p class="text-sm font-medium text-gray-800 dark:text-neutral-300">{{ Auth::user()->email ?? 'admin@labflow.com' }}</p>
                         </div>
                         <div class="mt-2 py-2 first:pt-0 last:pb-0">
                             <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-primary-500 dark:text-neutral-400 dark:hover:bg-gray-700 dark:hover:text-neutral-300" href="#">
@@ -66,10 +66,13 @@
                                 Configurações
                             </a>
                             <hr class="my-2 border-gray-200 dark:border-gray-700">
-                            <button onclick="submitLogoutAction()" class="w-full flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-red-600 hover:bg-red-50 focus:ring-2 focus:ring-red-500 dark:text-red-500 dark:hover:bg-gray-700">
-                                <x-heroicon-o-arrow-left-on-rectangle class="shrink-0 size-4" />
-                                Sair
-                            </button>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="w-full flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-red-600 hover:bg-red-50 focus:ring-2 focus:ring-red-500 dark:text-red-500 dark:hover:bg-gray-700">
+                                    <x-heroicon-o-arrow-left-on-rectangle class="shrink-0 size-4" />
+                                    Sair do Sistema
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -114,18 +117,4 @@
                 document.documentElement.classList.add('dark');
                 localStorage.setItem('color-theme', 'dark');
             }
-        }
-    });
-
-    // Logout Function Placeholder para uso futuro
-    function submitLogoutAction() {
-        window.Swal.fire({
-            toast: true,
-            position: 'top-end',
-            icon: 'info',
-            title: 'Logout ainda será linkado na Autenticação (Item pendente no checklist)',
-            showConfirmButton: false,
-            timer: 4500
-        });
-    }
 </script>

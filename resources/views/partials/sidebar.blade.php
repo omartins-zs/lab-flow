@@ -63,13 +63,13 @@
                 </a>
             </li>
             <li>
-                <a class="flex items-center gap-x-3 py-2.5 px-3 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-neutral-400 dark:hover:bg-gray-800 dark:hover:text-neutral-300" href="#">
+                <a class="flex items-center gap-x-3 py-2.5 px-3 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-neutral-400 dark:hover:bg-gray-800 dark:hover:text-neutral-300 {{ request()->routeIs('exames.*') ? 'bg-gray-100 font-semibold dark:bg-gray-800 text-gray-900 dark:text-gray-100' : '' }}" href="{{ route('exames.index') }}">
                     <x-heroicon-o-document-magnifying-glass class="shrink-0 size-5" />
                     Tipos de Exame
                 </a>
             </li>
             <li>
-                <a class="flex items-center gap-x-3 py-2.5 px-3 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-neutral-400 dark:hover:bg-gray-800 dark:hover:text-neutral-300" href="#">
+                <a class="flex items-center gap-x-3 py-2.5 px-3 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-neutral-400 dark:hover:bg-gray-800 dark:hover:text-neutral-300 {{ request()->routeIs('usuarios.*') ? 'bg-gray-100 font-semibold dark:bg-gray-800 text-gray-900 dark:text-gray-100' : '' }}" href="{{ route('usuarios.index') }}">
                     <x-heroicon-o-users class="shrink-0 size-5" />
                     Usuários
                 </a>
