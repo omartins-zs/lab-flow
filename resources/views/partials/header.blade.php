@@ -66,10 +66,10 @@
                                 Configurações
                             </a>
                             <hr class="my-2 border-gray-200 dark:border-gray-700">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-red-600 hover:bg-red-50 focus:ring-2 focus:ring-red-500 dark:text-red-500 dark:hover:bg-gray-700" href="#">
+                            <button onclick="submitLogoutAction()" class="w-full flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-red-600 hover:bg-red-50 focus:ring-2 focus:ring-red-500 dark:text-red-500 dark:hover:bg-gray-700">
                                 <x-heroicon-o-arrow-left-on-rectangle class="shrink-0 size-4" />
                                 Sair
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -79,9 +79,25 @@
 </header>
 
 <script>
-    // Minimal Dark Mode Toggle Script
-    var themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+    // Mudar ícones no primeiro log load
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        themeToggleLightIcon.classList.remove('hidden');
+        themeToggleDarkIcon.classList.add('hidden');
+    } else {
+        themeToggleLightIcon.classList.add('hidden');
+        themeToggleDarkIcon.classList.remove('hidden');
+    }
+
     themeToggleBtn.addEventListener('click', function() {
+        // Toggle de ícones
+        themeToggleDarkIcon.classList.toggle('hidden');
+        themeToggleLightIcon.classList.toggle('hidden');
+
+        // Toggle real do Tailwind localstorage
         if (localStorage.getItem('color-theme')) {
             if (localStorage.getItem('color-theme') === 'light') {
                 document.documentElement.classList.add('dark');
@@ -100,4 +116,16 @@
             }
         }
     });
+
+    // Logout Function Placeholder para uso futuro
+    function submitLogoutAction() {
+        window.Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'info',
+            title: 'Logout ainda será linkado na Autenticação (Item pendente no checklist)',
+            showConfirmButton: false,
+            timer: 4500
+        });
+    }
 </script>
