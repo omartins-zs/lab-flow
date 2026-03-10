@@ -19,7 +19,7 @@
     <div class="flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl dark:bg-gray-900 dark:border-gray-800">
         <div class="p-4 md:p-5 flex gap-x-4">
             <div class="shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
-                <x-heroicon-o-flask class="shrink-0 size-5 text-gray-600 dark:text-gray-400" />
+                <x-heroicon-o-beaker class="shrink-0 size-5 text-gray-600 dark:text-gray-400" />
             </div>
             <div class="grow">
                 <div class="flex items-center gap-x-2">
