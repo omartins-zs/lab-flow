@@ -1,0 +1,35 @@
+#!/bin/sh
+
+echo "---------------------------------------"
+echo "🛠 Iniciando Hooks de Pre-Commit..."
+echo "---------------------------------------"
+
+# Rodando Laravel Pint (Apenas Verificacao)
+echo "[1/2] Rodando Laravel Pint..."
+./vendor/bin/pint --test
+PINT_STATUS=$?
+
+if [ $PINT_STATUS -ne 0 ]; then
+    echo "❌ [ERRO] Laravel Pint encontrou problemas de formatacao no cogido."
+    echo "💡 Dica: Rode './vendor/bin/pint' manualmente no terminal para consertar o codigo."
+    echo "Commit abortado."
+    exit 1
+fi
+
+echo "✅ Pint OK."
+
+# Rodando Larastan
+echo "[2/2] Rodando LaraStan Analise Estatica..."
+./vendor/bin/phpstan analyse
+STAN_STATUS=$?
+
+if [ $STAN_STATUS -ne 0 ]; then
+    echo "❌ [ERRO] LaraStan encontrou falhas no codigo PHP."
+    echo "Commit abortado."
+    exit 1
+fi
+
+echo "✅ LaraStan OK."
+echo "✅ Pronto pra Commit! Todos os checks validos."
+
+exit 0

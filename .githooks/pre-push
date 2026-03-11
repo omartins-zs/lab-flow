@@ -1,0 +1,32 @@
+#!/bin/sh
+
+echo "---------------------------------------"
+echo "🛠 Iniciando Hooks de Pre-Push..."
+echo "---------------------------------------"
+
+echo "[1/2] Rodando Bateria de Testes..."
+php artisan test
+TEST_STATUS=$?
+
+if [ $TEST_STATUS -ne 0 ]; then
+    echo "❌ [ERRO] Falha nos testes de integridade da Aplicacao."
+    echo "Push abortado. Corriga os testes antes de enviar o merge request."
+    exit 1
+fi
+
+echo "✅ Testes OK."
+
+echo "[2/2] Passando o pente fino do LaraStan (Niveis RIGOROSOS)..."
+./vendor/bin/phpstan analyse
+STAN_STATUS=$?
+
+if [ $STAN_STATUS -ne 0 ]; then
+    echo "❌ [ERRO] LaraStan encontrou falhas ao revisar o codigo final."
+    echo "Push abortado."
+    exit 1
+fi
+
+echo "✅ LaraStan OK. Build aprovada."
+echo "🚀 Subindo Codigo..."
+
+exit 0
