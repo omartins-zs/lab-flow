@@ -12,9 +12,10 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_the_application_returns_a_successful_login_response(): void
     {
-        $response = $this->get('/');
+        // Alterado de '/' para '/login' pois a home requer autenticação (middleware)
+        $response = $this->get('/login');
 
         $response->assertStatus(200);
     }
